@@ -67,7 +67,7 @@ describe('CardTypes', () => {
   it('is a fixed grid of slots: the deck fills it, and a full deck has none empty', () => {
     const { rerender } = render(<CardTypes entries={[{ card: solRing }, { card: forest, quantity: 2 }]} />);
     const grid = screen.getByTestId('card-types-grid');
-    expect(grid.style.gridTemplateColumns).toMatch(/^repeat\(10, /);
+    expect(grid.style.gridTemplateColumns).toMatch(/^repeat\(20, /);
     expect(grid).toHaveAccessibleName('Cards by type: 3 of 100');
     expect(screen.getAllByTestId('card-types-slot')).toHaveLength(97);
 

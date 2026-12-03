@@ -33,7 +33,7 @@ the whole deck, and the slots left over show how far from a hundred it is.
 
 ## Behaviour
 
-- A fixed grid, ten by ten, one slot per card of a Commander deck. The squares fill it type by type:
+- A fixed grid, twenty by five, one slot per card of a Commander deck. The squares fill it type by type:
   Creature, Planeswalker, Instant, Sorcery, Artifact, Enchantment, Battle, Land, Basic land, Other.
   Within a type the cheapest cards come first and copies sit together. A deck that is short leaves
   dashed empty slots, counted in the legend; one that is over spills onto another row. `slots` and
@@ -63,7 +63,7 @@ Renders a `<div>` that is the `types` container, and accepts its props.
     entries: { type: '{ card: Card; quantity?: number | null }[]', description: 'The cards to draw.', required: true },
     title: { type: 'ReactNode | null', description: 'Heading text. null hides the heading and the caption.', default: "'Card types'" },
     slots: { type: 'number', description: 'How many cards the deck should have; the rest of the grid is drawn empty. 0 draws no empty slots.', default: '100' },
-    columns: { type: 'number', description: 'Squares per row.', default: '10' },
+    columns: { type: 'number', description: 'Squares per row.', default: '20' },
     onSelect: { type: '(card: Card) => void', description: 'Called when a square is touched. Without it the square opens the built-in card peek.' },
     className: { type: 'string', description: 'Classes for the wrapper.' },
   }}

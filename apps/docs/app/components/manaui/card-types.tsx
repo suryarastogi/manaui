@@ -3,9 +3,9 @@
 /**
  * Card types as a fixed field of squares, one slot per card of the deck,
  * coloured by type and filled type by type in the legend's order. A
- * Commander deck is a hundred cards, so the grid is ten by ten by default:
- * a deck that is short shows its empty slots, and one that is over spills
- * onto another row.
+ * Commander deck is a hundred cards, so the grid is twenty by five by
+ * default: a deck that is short shows its empty slots, and one that is over
+ * spills onto another row.
  *
  * Phone job: see what the deck is made of at a glance, then put a finger on
  * a square to see which card it is. Each square is its card, exactly as a
@@ -72,7 +72,7 @@ export function CardTypes({
   entries,
   title = 'Card types',
   slots = 100,
-  columns = 10,
+  columns = 20,
   onSelect,
   className,
   ...props
@@ -108,7 +108,7 @@ export function CardTypes({
       ) : null}
       <ol
         aria-label={`Cards by type: ${total}${slots > 0 ? ` of ${slots}` : ''}`}
-        className="grid w-full max-w-48 gap-[3px] @max-md/types:max-w-none @max-md/types:gap-1"
+        className="grid w-full max-w-sm gap-[3px] @max-md/types:max-w-none @max-md/types:gap-1"
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
         data-testid="card-types-grid"
       >
