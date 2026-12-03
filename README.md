@@ -38,7 +38,7 @@ export function Deck({ entries }) {
 | `card-art-row` | List rows that become thumb-sized art tiles on narrow containers. |
 | `card-list` | Collapsible grouped rows wired to hover and peek. |
 | `mana-curve` | A mana curve drawn as a row per card, coloured by rarity. Every row previews its card. |
-| `card-types` | Card types as a square per card, laid out like a contribution graph. Every square previews its card. |
+| `card-types` | Card types as a square per card in a fixed grid of a hundred slots. Every square previews its card. |
 | `card-mark` | The piece those two share: one card as a chart mark, with its preview and touch target. |
 | `mana-cost` | Mana cost and color identity symbols. |
 | `card-badges` | Rarity, staple, produced-mana and keyword chips. |

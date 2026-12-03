@@ -176,7 +176,7 @@
       "name": "card-types",
       "type": "registry:component",
       "title": "Card Types",
-      "description": "Card types as a square per card, coloured by type and laid out like a contribution graph: hover a square for its card, tap it on a phone.",
+      "description": "Card types as a square per card in a fixed grid of a hundred slots, coloured by type: hover a square for its card, tap it on a phone.",
       "dependencies": [
         "@manaui/core"
       ],

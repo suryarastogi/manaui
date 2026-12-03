@@ -53,6 +53,13 @@ export function primaryKind(typeLine: string | null | undefined): CardKind {
   return 'Other';
 }
 
+/** Whether the type line is a basic land's (`Basic Land — Forest`,
+ *  `Basic Snow Land — Island`). Only the front face counts. */
+export function isBasicLand(typeLine: string | null | undefined): boolean {
+  const front = (typeLine ?? '').split('//')[0]!;
+  return front.includes('Basic') && front.includes('Land');
+}
+
 /** Sort rank for a kind, in `KIND_ORDER`; `Other` sorts last. */
 export function kindRank(kind: CardKind): number {
   const i = (KIND_ORDER as readonly string[]).indexOf(kind);

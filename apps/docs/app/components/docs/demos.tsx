@@ -24,6 +24,7 @@ import {
   commandTower,
   counterspell,
   demoDeck,
+  forest,
   kitchenFinks,
   playtestCard,
   rhysticStudy,
@@ -194,10 +195,13 @@ export function ManaCurveDemo({ initial = 'desktop' }: { initial?: 'phone' | 'de
   );
 }
 
+/** The demo deck is fifteen cards; the basics make it look more like a deck. */
+const typesDeck = [...demoDeck, { card: forest, quantity: 36 }];
+
 export function CardTypesDemo({ initial = 'desktop' }: { initial?: 'phone' | 'desktop' }) {
   return (
     <WidthPreview initial={initial}>
-      <CardTypes entries={demoDeck} />
+      <CardTypes entries={typesDeck} />
     </WidthPreview>
   );
 }

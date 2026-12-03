@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   groupByKind,
+  isBasicLand,
   isPlausibleCardName,
   kindRank,
   primaryKind,
@@ -48,6 +49,17 @@ describe('primaryKind', () => {
     expect(kindRank('Creature')).toBe(0);
     expect(kindRank('Land')).toBeGreaterThan(kindRank('Battle'));
     expect(kindRank('Other')).toBeGreaterThan(kindRank('Land'));
+  });
+});
+
+describe('isBasicLand', () => {
+  it('knows a basic land by its type line', () => {
+    expect(isBasicLand('Basic Land — Forest')).toBe(true);
+    expect(isBasicLand('Basic Snow Land — Island')).toBe(true);
+    expect(isBasicLand('Land — Forest Island')).toBe(false);
+    expect(isBasicLand('Legendary Land')).toBe(false);
+    expect(isBasicLand('Creature — Elf // Basic Land')).toBe(false);
+    expect(isBasicLand(null)).toBe(false);
   });
 });
 

@@ -1,28 +1,42 @@
 'use client';
 
 /**
- * Card types as a field of squares, one per card, coloured by its type and
- * laid out like a contribution graph: seven to a column, columns running
- * left to right, types in the legend's order.
+ * Card types as a fixed field of squares, one slot per card of the deck,
+ * coloured by type and filled type by type in the legend's order. A
+ * Commander deck is a hundred cards, so the grid is ten by ten by default:
+ * a deck that is short shows its empty slots, and one that is over spills
+ * onto another row.
  *
  * Phone job: see what the deck is made of at a glance, then put a finger on
  * a square to see which card it is. Each square is its card, exactly as a
- * mana curve row is (see card-mark.tsx). In a narrow container the squares
- * grow to fill the width and wrap by row, since seven-high columns of
- * thumb-sized squares would run off the side.
+ * mana curve row is (see card-mark.tsx). The grid takes the width it is
+ * given, so in a narrow container the squares are thumb-sized.
  *
  *   <CardTypes entries={[{ card: solRing }, { card: forest, quantity: 30 }]} />
  */
 import * as React from 'react';
-import { type Card, type CardEntry, type CardKind, typeBreakdown } from '@manaui/core';
+import {
+  type Card,
+  type CardEntry,
+  type CardKind,
+  type TypeGroup,
+  cardTypeLine,
+  isBasicLand,
+  typeBreakdown,
+} from '@manaui/core';
 
 import { CardMark, ChartHeading } from '@/components/manaui/card-mark';
 import { useCardPeek } from '@/components/manaui/card-peek';
 import { cn } from '@/lib/utils';
 
+/** Basic lands are the deck's filler, so they get their own flat grey and
+ *  come after the lands that do something. */
+const BASIC_LAND = 'Basic Land';
+type Swatch = CardKind | typeof BASIC_LAND;
+
 /** One colour per kind, so a deck's squares mean the same thing on every
  *  page that draws them. */
-const KIND_FILL: Record<CardKind, string> = {
+const KIND_FILL: Record<Swatch, string> = {
   Creature: 'bg-emerald-500/70',
   Planeswalker: 'bg-violet-500/70',
   Instant: 'bg-sky-500/70',
@@ -30,13 +44,35 @@ const KIND_FILL: Record<CardKind, string> = {
   Artifact: 'bg-slate-400/80',
   Enchantment: 'bg-amber-500/70',
   Battle: 'bg-orange-500/70',
-  Land: 'bg-stone-500/70',
+  Land: 'bg-teal-600/70',
+  [BASIC_LAND]: 'bg-zinc-400/50 dark:bg-zinc-500/50',
   Other: 'bg-muted-foreground/40',
 };
+
+interface Swatched extends TypeGroup {
+  swatch: Swatch;
+}
+
+/** The legend's groups: `typeBreakdown`'s, with the lands split into the
+ *  ones that do something and the basics, in that order. */
+function swatchGroups(entries: readonly CardEntry[]): Swatched[] {
+  return typeBreakdown(entries).flatMap((group): Swatched[] => {
+    if (group.key !== 'Land') return [{ ...group, swatch: group.key }];
+    const basics = group.rows.filter((row) => isBasicLand(cardTypeLine(row.card)));
+    const lands = group.rows.filter((row) => !isBasicLand(cardTypeLine(row.card)));
+    const split: Swatched[] = [
+      { ...group, rows: lands, count: lands.length, swatch: 'Land' },
+      { ...group, label: 'Basic lands', rows: basics, count: basics.length, swatch: BASIC_LAND },
+    ];
+    return split.filter((g) => g.count > 0);
+  });
+}
 
 export function CardTypes({
   entries,
   title = 'Card types',
+  slots = 100,
+  columns = 10,
   onSelect,
   className,
   ...props
@@ -45,14 +81,19 @@ export function CardTypes({
   entries: readonly CardEntry[];
   /** Heading text; `null` hides the heading row and the caption with it. */
   title?: React.ReactNode | null;
+  /** How many cards the deck should have: slots left empty are drawn as
+   *  such. 0 draws no empty slots. */
+  slots?: number;
+  columns?: number;
   /** A touch on a square calls this with its card. Without it, the square
    *  opens the component's own card peek. */
   onSelect?: (card: Card) => void;
 } & Omit<React.ComponentProps<'div'>, 'title' | 'onSelect'>) {
   const peek = useCardPeek();
   const [active, setActive] = React.useState<string | null>(null);
-  const groups = React.useMemo(() => typeBreakdown(entries), [entries]);
+  const groups = React.useMemo(() => swatchGroups(entries), [entries]);
   const total = groups.reduce((n, group) => n + group.count, 0);
+  const empty = Math.max(0, slots - total);
 
   return (
     <div className={cn('@container/types', className)} data-testid="card-types" {...props}>
@@ -66,26 +107,35 @@ export function CardTypes({
         />
       ) : null}
       <ol
-        aria-label="Cards by type"
-        className="grid w-fit grid-flow-col grid-rows-7 auto-cols-[0.75rem] gap-[3px] @max-md/types:w-full @max-md/types:auto-cols-auto @max-md/types:grid-flow-row @max-md/types:grid-cols-[repeat(auto-fill,minmax(1.125rem,1fr))] @max-md/types:grid-rows-none @max-md/types:gap-1"
+        aria-label={`Cards by type: ${total}${slots > 0 ? ` of ${slots}` : ''}`}
+        className="grid w-full max-w-48 gap-[3px] @max-md/types:max-w-none @max-md/types:gap-1"
+        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
         data-testid="card-types-grid"
       >
         {groups.flatMap((group) =>
           group.rows.map((row) => (
             <CardMark
-              key={`${group.key}-${row.card.name}-${row.copy}`}
+              key={`${group.swatch}-${row.card.name}-${row.copy}`}
               card={row.card}
               onSelect={onSelect ?? peek.open}
               onActive={setActive}
               testId="card-types-card"
-              data-kind={group.key}
-              markClassName={cn('aspect-square', KIND_FILL[group.key])}
+              data-kind={group.swatch}
+              markClassName={cn('aspect-square', KIND_FILL[group.swatch])}
               // The gaps belong to the squares, so a thumb between two
               // still lands on one.
               tapClassName="-inset-0.5"
             />
           )),
         )}
+        {Array.from({ length: empty }, (_, i) => (
+          <li
+            key={`empty-${i}`}
+            aria-hidden
+            className="aspect-square rounded-[2px] border border-dashed border-border bg-muted/30"
+            data-testid="card-types-slot"
+          />
+        ))}
       </ol>
       {groups.length > 0 ? (
         <ul
@@ -93,12 +143,23 @@ export function CardTypes({
           data-testid="card-types-legend"
         >
           {groups.map((group) => (
-            <li key={group.key} className="inline-flex items-center gap-1" data-kind={group.key}>
-              <span aria-hidden className={cn('size-2 rounded-[2px]', KIND_FILL[group.key])} />
+            <li
+              key={group.swatch}
+              className="inline-flex items-center gap-1"
+              data-kind={group.swatch}
+            >
+              <span aria-hidden className={cn('size-2 rounded-[2px]', KIND_FILL[group.swatch])} />
               {group.label}
               <span className="tabular-nums">{group.count}</span>
             </li>
           ))}
+          {empty > 0 ? (
+            <li className="inline-flex items-center gap-1" data-testid="card-types-empty">
+              <span aria-hidden className="size-2 rounded-[2px] border border-dashed border-border" />
+              Empty
+              <span className="tabular-nums">{empty}</span>
+            </li>
+          ) : null}
         </ul>
       ) : null}
       {onSelect ? null : peek.dialog}
