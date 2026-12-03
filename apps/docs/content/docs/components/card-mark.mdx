@@ -1,0 +1,88 @@
+---
+title: Card Mark
+description: One card drawn as a mark in a chart, with a hover preview and a touch target, plus the heading line that names the mark under the pointer.
+---
+
+The piece [Mana Curve](/docs/components/mana-curve) rows and [Card Types](/docs/components/card-types)
+squares are made of. Use it to draw a deck any other way, a mark per card, and keep the same
+behaviour: hover a mark for its card, tap it on a phone, and read its name beside the heading before
+the preview has loaded.
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/card-mark.json
+```
+
+Installed with the curve and the types; on its own it also brings [Card Hover](/docs/components/card-hover).
+
+## Usage
+
+```tsx
+import { CardMark, ChartHeading } from '@/components/manaui/card-mark';
+import { useCardPeek } from '@/components/manaui/card-peek';
+
+function ColourRow({ entries }: { entries: { card: Card }[] }) {
+  const peek = useCardPeek();
+  const [active, setActive] = React.useState<string | null>(null);
+  return (
+    <div>
+      <ChartHeading title="Cards" active={active} mark="square" />
+      <ol className="flex flex-wrap gap-1">
+        {entries.map(({ card }) => (
+          <CardMark
+            key={card.name}
+            card={card}
+            markClassName="size-3 bg-sky-500/70"
+            onSelect={peek.open}
+            onActive={setActive}
+          />
+        ))}
+      </ol>
+      {peek.dialog}
+    </div>
+  );
+}
+```
+
+`CardMark` renders an `<li>`, so put marks in a list. The mark itself is `block w-full` with rounded
+corners; `markClassName` gives it a height (or `aspect-square`) and a fill.
+
+## Behaviour
+
+- A mouse hovers the mark for the [Card Hover](/docs/components/card-hover) preview; the keyboard
+  focuses it. Both call `onActive` with the card's name, and `null` when they leave.
+- On a touch screen a target over the whole mark calls `onSelect`. `tapClassName` can let it spill
+  into the gaps between marks (`-inset-0.5`), so a thumb between two still lands on one.
+- A card with nothing to preview (no image, type line or rules text) gets a mark and nothing else.
+
+## API reference
+
+### CardMark
+
+Renders an `<li>` and accepts its props.
+
+<TypeTable
+  type={{
+    card: { type: 'Card', description: 'The card the mark stands for.', required: true },
+    markClassName: { type: 'string', description: 'Size and fill of the mark.' },
+    onSelect: { type: '(card: Card) => void', description: 'Called when the mark is touched.' },
+    onActive: { type: '(name: string | null) => void', description: 'The mark under the mouse or focus; null when it leaves.' },
+    tapClassName: { type: 'string', description: 'Extra classes for the touch target.' },
+    testId: { type: 'string', description: 'data-testid of the mark; the touch target gets -tap appended.', default: "'card-mark'" },
+  }}
+/>
+
+### ChartHeading
+
+Renders a `<div>` with the title in an `<h3>` and a one-line caption beside it, and accepts its props.
+
+<TypeTable
+  type={{
+    title: { type: 'ReactNode', description: 'Heading text.', required: true },
+    active: { type: 'string | null', description: 'The card under the pointer, shown in place of the hint.', required: true },
+    mark: { type: "'row' | 'square' | null", description: 'What one card is drawn as, for the hint ("Hover a row for its card"). null shows no hint.', required: true },
+    captionClassName: { type: 'string', description: 'Classes for the caption.' },
+    captionTestId: { type: 'string', description: 'data-testid for the caption.' },
+  }}
+/>

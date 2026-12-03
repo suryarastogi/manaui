@@ -1,0 +1,68 @@
+---
+title: Card Types
+description: Card types as a square per card, coloured by type and laid out like a contribution graph. Hover a square for its card, tap it on a phone.
+---
+
+<CardTypesDemo />
+
+Hover a square above, or switch the container to Phone and tap one.
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/card-types.json
+```
+
+This also installs [Card Mark](/docs/components/card-mark), the square itself, and with it
+[Card Hover](/docs/components/card-hover) and [Card Peek](/docs/components/card-peek), which the
+squares preview with.
+
+## Usage
+
+```tsx
+import { CardTypes } from '@/components/manaui/card-types';
+
+function Types({ entries }: { entries: { card: Card; quantity?: number }[] }) {
+  return <CardTypes entries={entries} />;
+}
+```
+
+Pass the same entries you give a [Card List](/docs/components/card-list) or a
+[Mana Curve](/docs/components/mana-curve). Unlike the curve, lands are drawn: the squares add up to
+the whole deck.
+
+## Behaviour
+
+- One square per copy of every card, coloured by its primary type (Creature, Planeswalker, Instant,
+  Sorcery, Artifact, Enchantment, Battle, Land, Other), in that order. Within a type, the cheapest
+  cards come first and copies sit together. A legend below counts each type.
+- On a wide container the squares are small and run seven to a column, columns left to right, like a
+  contribution graph. Under the `md` width of the `types` container they grow to about 18px, fill the
+  width and wrap by row, since seven-high columns of thumb-sized squares would run off the side.
+- Each square is its card. A mouse hovers a square for the card preview, and the caption beside the
+  heading names the square under the pointer at once. On a touch screen the whole square, gaps
+  included, opens the card peek.
+- A card with no type line, text or image is still drawn, under Other, with no preview.
+
+## Sharing one peek dialog
+
+Pass `onSelect` to call your own handler when a square is touched, instead of the built-in peek. See
+[Mana Curve](/docs/components/mana-curve#sharing-one-peek-dialog) for the pattern.
+
+## API reference
+
+### CardTypes
+
+Renders a `<div>` that is the `types` container, and accepts its props.
+
+<TypeTable
+  type={{
+    entries: { type: '{ card: Card; quantity?: number | null }[]', description: 'The cards to draw.', required: true },
+    title: { type: 'ReactNode | null', description: 'Heading text. null hides the heading and the caption.', default: "'Card types'" },
+    onSelect: { type: '(card: Card) => void', description: 'Called when a square is touched. Without it the square opens the built-in card peek.' },
+    className: { type: 'string', description: 'Classes for the wrapper.' },
+  }}
+/>
+
+The grouping is [`typeBreakdown`](/docs/core#charts) from `@manaui/core`, which you can call yourself
+to draw the breakdown any other way.

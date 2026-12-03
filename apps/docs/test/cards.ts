@@ -3,6 +3,7 @@ import type { Card } from '@manaui/core';
 export const solRing: Card = {
   name: 'Sol Ring',
   mana_cost: '{1}',
+  cmc: 1,
   type_line: 'Artifact',
   oracle_text: '{T}: Add {C}{C}.',
   rarity: 'uncommon',
@@ -19,6 +20,7 @@ export const solRing: Card = {
 export const atraxa: Card = {
   name: "Atraxa, Praetors' Voice",
   mana_cost: '{G}{W}{U}{B}',
+  cmc: 4,
   type_line: 'Legendary Creature — Phyrexian Angel Horror',
   oracle_text: 'Flying, vigilance, deathtouch, lifelink\nAt the beginning of your end step, proliferate.',
   rarity: 'mythic',

@@ -13,6 +13,8 @@ import {
 } from '@/components/manaui/card-badges';
 import { CardHover, CardName } from '@/components/manaui/card-hover';
 import { CardList } from '@/components/manaui/card-list';
+import { CardTypes } from '@/components/manaui/card-types';
+import { ManaCurve } from '@/components/manaui/mana-curve';
 import { useCardPeek } from '@/components/manaui/card-peek';
 import { ColorIdentity, ManaCost, ManaSymbol } from '@/components/manaui/mana-cost';
 import {
@@ -180,6 +182,22 @@ export function CardListDemo({ initial = 'phone' }: { initial?: 'phone' | 'deskt
   return (
     <WidthPreview initial={initial}>
       <CardList groups={demoGroups} />
+    </WidthPreview>
+  );
+}
+
+export function ManaCurveDemo({ initial = 'desktop' }: { initial?: 'phone' | 'desktop' }) {
+  return (
+    <WidthPreview initial={initial}>
+      <ManaCurve entries={demoDeck} />
+    </WidthPreview>
+  );
+}
+
+export function CardTypesDemo({ initial = 'desktop' }: { initial?: 'phone' | 'desktop' }) {
+  return (
+    <WidthPreview initial={initial}>
+      <CardTypes entries={demoDeck} />
     </WidthPreview>
   );
 }

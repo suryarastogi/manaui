@@ -17,6 +17,7 @@ import {
   cardArt,
   cardImage,
   cardManaCost,
+  cardManaValue,
   cardOracleText,
   cardTypeLine,
 } from '@manaui/core';
@@ -28,6 +29,7 @@ import {
 | `cardImage(card, size?)` | Image URL at `size` (default `normal`), falling back to the front face. |
 | `cardArt(card)` | The art crop, derived from another rendition if the card doesn't carry one. |
 | `cardManaCost(card)` | Mana cost, joining faces with `//` when only the faces have one. |
+| `cardManaValue(card)` | Scryfall's `cmc`, or the front face's mana cost summed when the card has none. |
 | `cardTypeLine(card)` | Type line, joined the same way. |
 | `cardOracleText(card)` | Rules text. Multi-faced cards get each face's text under its name. |
 
@@ -75,6 +77,33 @@ groupByKind(entries, (entry) => entry.card.type_line);
 A card with several types is classified by precedence: Creature, Planeswalker, Instant, Sorcery,
 Artifact, Enchantment, Battle, Land. `KIND_ORDER`, `KIND_PLURAL` and `kindRank` are exported for your
 own sorting.
+
+## Charts
+
+```ts
+import { CURVE_RARITIES, type CardEntry, curveLabel, manaCurve, typeBreakdown } from '@manaui/core';
+
+const entries: CardEntry[] = [{ card: solRing }, { card: counterspell, quantity: 2 }, { card: forest, quantity: 30 }];
+
+manaCurve(entries)[2]; // [{ card: counterspell, rarity: 'uncommon', copy: 0 }, { …, copy: 1 }]
+curveLabel(7);         // '7+'
+
+typeBreakdown(entries);
+// [{ key: 'Instant', label: 'Instants', count: 2, rows: [{ card: counterspell, copy: 0 }, …] },
+//  { key: 'Artifact', label: 'Artifacts', count: 1, rows: [{ card: solRing, copy: 0 }] },
+//  { key: 'Land', label: 'Lands', count: 30, rows: [...] }]
+```
+
+Both take `CardEntry` lists (`{ card, quantity? }`) and return one row per copy, so a chart can draw
+every card as its own mark. They are what [Mana Curve](/docs/components/mana-curve) and
+[Card Types](/docs/components/card-types) draw.
+
+| Export | Returns |
+| --- | --- |
+| `manaCurve(entries, cap?)` | `cap + 1` columns (default `CURVE_CAP`, 7): column `i` holds the cards at mana value `i`, the last everything at the cap or above. Lands and cards with no mana value are left off. Each column is in stacking order: `CURVE_RARITIES` (bonus, special, mythic, rare, uncommon, common, unknown), then by name. |
+| `curveLabel(manaValue, cap?)` | `'3'`, or `'7+'` for the last column. |
+| `curveRarity(rarity)` | A card's rarity as one of `CURVE_RARITIES`. |
+| `typeBreakdown(entries)` | Groups in `KIND_ORDER` (lands last, then `Other`), each with its rows by mana value then name. Empty kinds are omitted. |
 
 ## Badges
 

@@ -17,6 +17,7 @@ import type { Card } from '@manaui/core';
 const card: Card = {
   name: 'Sol Ring',
   mana_cost: '{1}',
+  cmc: 1,
   type_line: 'Artifact',
   oracle_text: '{T}: Add {C}{C}.',
   rarity: 'uncommon',
@@ -35,6 +36,7 @@ const card: Card = {
     mana_cost: { type: 'string | null', description: 'Scryfall cost string, e.g. "{2}{W}{U}".' },
     type_line: { type: 'string | null', description: 'Full type line.' },
     oracle_text: { type: 'string | null', description: 'Rules text.' },
+    cmc: { type: 'number | null', description: 'Mana value. Summed from mana_cost when absent.' },
     rarity: { type: 'string | null', description: 'common, uncommon, rare, mythic, special or bonus.' },
     color_identity: { type: 'string[] | null', description: 'WUBRG letters.' },
     keywords: { type: 'string[] | null', description: 'Keyword abilities.' },
@@ -96,11 +98,12 @@ Transforming and modal double-faced cards have no top-level `image_uris`, `mana_
 `@manaui/core` that handle this, and you can use them too:
 
 ```ts
-import { cardArt, cardImage, cardManaCost, cardOracleText, cardTypeLine } from '@manaui/core';
+import { cardArt, cardImage, cardManaCost, cardManaValue, cardOracleText, cardTypeLine } from '@manaui/core';
 
 cardImage(valki);      // front face image
 cardManaCost(valki);   // "{1}{B} // {5}{B}{R}"
 cardTypeLine(valki);   // "Legendary Creature — God // Legendary Planeswalker — Tibalt"
 cardOracleText(valki); // each face's text under its name
+cardManaValue(valki);  // 2: Scryfall's cmc, or the front face's cost summed
 cardArt(valki);        // art crop, derived if the card doesn't carry one
 ```

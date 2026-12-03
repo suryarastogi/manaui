@@ -6,6 +6,7 @@
  */
 
 import { artCropUri } from './art';
+import { parseManaCostFaces } from './mana';
 
 /** Scryfall's image renditions. */
 export interface CardImageUris {
@@ -34,6 +35,8 @@ export interface Card {
   mana_cost?: string | null;
   type_line?: string | null;
   oracle_text?: string | null;
+  /** Mana value (converted mana cost). Derived from `mana_cost` when absent. */
+  cmc?: number | null;
   /** `common` | `uncommon` | `rare` | `mythic` | `special` | `bonus`. */
   rarity?: string | null;
   color_identity?: string[] | null;
@@ -44,6 +47,12 @@ export interface Card {
   /** Missing on cards whose faces each carry their own image. */
   image_uris?: CardImageUris | null;
   card_faces?: CardFace[] | null;
+}
+
+/** A card with how many copies a list holds; `quantity` defaults to 1. */
+export interface CardEntry {
+  card: Card;
+  quantity?: number | null;
 }
 
 function faceValues(
@@ -83,6 +92,36 @@ export function cardManaCost(card: Card | null | undefined): string | null {
   if (card.mana_cost) return card.mana_cost;
   const faces = faceValues(card, (f) => f.mana_cost);
   return faces.length > 0 ? faces.join(' // ') : null;
+}
+
+/** What one parsed mana symbol adds to a card's mana value. */
+function symbolManaValue(symbol: string): number {
+  if (/^\d+$/.test(symbol)) return Number(symbol);
+  // {2/W} → "2w": the generic half sets the value.
+  const generic = /^(\d+)[a-z]+$/.exec(symbol);
+  if (generic) return Number(generic[1]);
+  // X, Y and Z count as 0 on the stack; half symbols ({HW}) are a half.
+  if (/^[xyz]$/.test(symbol)) return 0;
+  if (/^h[wubrg]$/.test(symbol)) return 0.5;
+  return 1;
+}
+
+/**
+ * Mana value: Scryfall's `cmc` when the card carries it, otherwise summed
+ * from the mana cost. Only the front face counts for a split or adventure
+ * cost given as `"{2}{R} // {1}{R}"`, matching Scryfall for those layouts
+ * except true split cards, which Scryfall sums. `null` when the card has
+ * neither a `cmc` nor a cost.
+ */
+export function cardManaValue(card: Card | null | undefined): number | null {
+  if (!card) return null;
+  if (typeof card.cmc === 'number' && Number.isFinite(card.cmc)) return card.cmc;
+  // Scryfall gives lands an empty cost, which is a value of 0, not unknown.
+  const cost = cardManaCost(card) ?? (typeof card.mana_cost === 'string' ? card.mana_cost : null);
+  if (cost == null) return null;
+  const faces = parseManaCostFaces(cost);
+  if (faces.length === 0) return 0;
+  return faces[0]!.reduce((sum, symbol) => sum + symbolManaValue(symbol), 0);
 }
 
 /** Type line, joining faces with `//` when only the faces carry one. */

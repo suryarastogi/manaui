@@ -27,6 +27,12 @@ Tap a row above, or switch the container to Desktop and hover a card name.
   <Card title="Card List" href="/docs/components/card-list">
     Collapsible grouped rows wired to hover and peek.
   </Card>
+  <Card title="Mana Curve" href="/docs/components/mana-curve">
+    A row per card, coloured by rarity. Every row previews its card.
+  </Card>
+  <Card title="Card Types" href="/docs/components/card-types">
+    A square per card, coloured by type. Every square previews its card.
+  </Card>
   <Card title="Mana Cost" href="/docs/components/mana-cost">
     Mana cost and color identity symbols.
   </Card>
@@ -35,7 +41,7 @@ Tap a row above, or switch the container to Desktop and hover a card name.
   </Card>
 </Cards>
 
-The logic behind them (mana cost parsing, art-crop URLs, preview timing) lives in
+The logic behind them (mana cost parsing, curve and type bucketing, art-crop URLs, preview timing) lives in
 [`@manaui/core`](/docs/core), a dependency-free TypeScript package you can use on its own.
 
 ## Design principles
