@@ -1,7 +1,7 @@
 # @manaui/core
 
 Framework-free Magic: The Gathering helpers: a Scryfall-shaped `Card` type, mana cost parsing,
-card art URLs, type-line grouping, and the timing logic behind
+card art URLs, type-line grouping, mana curve and card type bucketing, and the timing logic behind
 [manaui](https://suryarastogi.github.io/manaui/)'s card previews. No dependencies, no React.
 
 ```bash

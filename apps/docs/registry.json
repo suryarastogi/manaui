@@ -134,6 +134,62 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "card-mark",
+      "type": "registry:component",
+      "title": "Card Mark",
+      "description": "One card drawn as a mark in a chart, with a hover preview and a touch target, plus the chart heading that names the mark under the pointer.",
+      "dependencies": [
+        "@manaui/core"
+      ],
+      "registryDependencies": [
+        "https://suryarastogi.github.io/manaui/r/card-hover.json"
+      ],
+      "files": [
+        {
+          "path": "app/components/manaui/card-mark.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mana-curve",
+      "type": "registry:component",
+      "title": "Mana Curve",
+      "description": "A mana curve drawn as a row per card, coloured by rarity: hover a row for its card, tap it on a phone.",
+      "dependencies": [
+        "@manaui/core"
+      ],
+      "registryDependencies": [
+        "https://suryarastogi.github.io/manaui/r/card-mark.json",
+        "https://suryarastogi.github.io/manaui/r/card-peek.json"
+      ],
+      "files": [
+        {
+          "path": "app/components/manaui/mana-curve.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-types",
+      "type": "registry:component",
+      "title": "Card Types",
+      "description": "Card types as a square per card in a fixed grid of a hundred slots, coloured by type: hover a square for its card, tap it on a phone.",
+      "dependencies": [
+        "@manaui/core"
+      ],
+      "registryDependencies": [
+        "https://suryarastogi.github.io/manaui/r/card-mark.json",
+        "https://suryarastogi.github.io/manaui/r/card-peek.json"
+      ],
+      "files": [
+        {
+          "path": "app/components/manaui/card-types.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

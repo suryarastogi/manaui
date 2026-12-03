@@ -1,0 +1,87 @@
+---
+title: Mana Curve
+description: A mana curve drawn as a row per card, coloured by rarity. Hover a row for its card, tap it on a phone.
+---
+
+<ManaCurveDemo />
+
+Hover a row above, or switch the container to Phone and tap one.
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/mana-curve.json
+```
+
+This also installs [Card Mark](/docs/components/card-mark), the row itself, and with it
+[Card Hover](/docs/components/card-hover) and [Card Peek](/docs/components/card-peek), which the rows
+preview with.
+
+## Usage
+
+```tsx
+import { ManaCurve } from '@/components/manaui/mana-curve';
+
+function Curve({ entries }: { entries: { card: Card; quantity?: number }[] }) {
+  return <ManaCurve entries={entries} />;
+}
+```
+
+Pass the same entries you give a [Card List](/docs/components/card-list). Lands stay off the curve,
+and so does a card whose mana value cannot be told: `cmc` from Scryfall, or the mana cost summed when
+a card has none.
+
+## Behaviour
+
+- A column per mana value, 0 to 6 and 7+, with the count above and a legend of the rarities present
+  below. Every copy of a card is its own row.
+- Rows stack by rarity, mythic on top and common at the bottom, in the colours of the
+  [rarity dot](/docs/components/card-badges), so a row here and a dot in a list read as the same
+  thing.
+- Each row is its card. A mouse hovers a row for the card preview, and the caption beside the heading
+  names the row under the pointer at once, before the preview has loaded. On a touch screen the whole
+  row opens the card peek.
+- Rows are taller in a narrow container (under the `md` width of the `curve` container) so a thumb can
+  pick one out. A chart of a hundred rows cannot give each a thumb's height, so a miss costs one more
+  tap.
+
+## Sharing one peek dialog
+
+The curve opens its own card peek. On a page that already has one, say next to a card list or the
+[Card Types](/docs/components/card-types) squares, pass `onSelect` and the rows call it instead, so
+there is one dialog and one piece of state.
+
+```tsx
+import { CardList } from '@/components/manaui/card-list';
+import { useCardPeek } from '@/components/manaui/card-peek';
+import { ManaCurve } from '@/components/manaui/mana-curve';
+
+function Deck({ entries, groups }) {
+  const peek = useCardPeek();
+  return (
+    <>
+      <ManaCurve entries={entries} onSelect={peek.open} />
+      <CardList groups={groups} />
+      {peek.dialog}
+    </>
+  );
+}
+```
+
+## API reference
+
+### ManaCurve
+
+Renders a `<div>` that is the `curve` container, and accepts its props.
+
+<TypeTable
+  type={{
+    entries: { type: '{ card: Card; quantity?: number | null }[]', description: 'The cards on the curve.', required: true },
+    title: { type: 'ReactNode | null', description: 'Heading text. null hides the heading and the caption.', default: "'Mana curve'" },
+    onSelect: { type: '(card: Card) => void', description: 'Called when a row is touched. Without it the row opens the built-in card peek.' },
+    className: { type: 'string', description: 'Classes for the wrapper.' },
+  }}
+/>
+
+The bucketing is [`manaCurve`](/docs/core#charts) from `@manaui/core`, which you can call yourself
+to draw the curve any other way.

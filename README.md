@@ -37,11 +37,14 @@ export function Deck({ entries }) {
 | `card-peek` | A card popup that counts down to the image with a visible ring. |
 | `card-art-row` | List rows that become thumb-sized art tiles on narrow containers. |
 | `card-list` | Collapsible grouped rows wired to hover and peek. |
+| `mana-curve` | A mana curve drawn as a row per card, coloured by rarity. Every row previews its card. |
+| `card-types` | Card types as a square per card in a fixed grid of a hundred slots. Every square previews its card. |
+| `card-mark` | The piece those two share: one card as a chart mark, with its preview and touch target. |
 | `mana-cost` | Mana cost and color identity symbols. |
 | `card-badges` | Rarity, staple, produced-mana and keyword chips. |
 
 [`@manaui/core`](packages/core) is the dependency-free TypeScript package underneath: the Scryfall
-card type, mana cost parsing, art-crop URLs and the timing rules behind the previews. It works
+card type, mana cost parsing, curve and type bucketing, art-crop URLs and the timing rules behind the previews. It works
 without React.
 
 ```bash

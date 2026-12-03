@@ -4,6 +4,7 @@
     "mana_cost": "{G}{W}{U}{B}",
     "type_line": "Legendary Creature — Phyrexian Angel Horror",
     "oracle_text": "Flying, vigilance, deathtouch, lifelink\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "cmc": 4,
     "rarity": "mythic",
     "color_identity": [
       "B",
@@ -33,6 +34,7 @@
     "mana_cost": "{1}",
     "type_line": "Artifact",
     "oracle_text": "{T}: Add {C}{C}.",
+    "cmc": 1,
     "rarity": "uncommon",
     "color_identity": [],
     "keywords": [],
@@ -54,6 +56,7 @@
     "mana_cost": "",
     "type_line": "Land",
     "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+    "cmc": 0,
     "rarity": "common",
     "color_identity": [],
     "keywords": [],
@@ -79,6 +82,7 @@
     "mana_cost": "{1}{G/W}{G/W}",
     "type_line": "Creature — Ouphe",
     "oracle_text": "When this creature enters, you gain 2 life.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+    "cmc": 3,
     "rarity": "uncommon",
     "color_identity": [
       "G",
@@ -101,6 +105,7 @@
     "name": "Bonecrusher Giant // Stomp",
     "mana_cost": "{2}{R} // {1}{R}",
     "type_line": "Creature — Giant // Instant — Adventure",
+    "cmc": 3,
     "rarity": "rare",
     "color_identity": [
       "R"
@@ -133,6 +138,7 @@
   "valki-god-of-lies": {
     "name": "Valki, God of Lies // Tibalt, Cosmic Impostor",
     "type_line": "Legendary Creature — God // Legendary Planeswalker — Tibalt",
+    "cmc": 2,
     "rarity": "mythic",
     "color_identity": [
       "B",
@@ -177,6 +183,7 @@
     "mana_cost": "{2}{U}",
     "type_line": "Enchantment",
     "oracle_text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
+    "cmc": 3,
     "rarity": "rare",
     "color_identity": [
       "U"
@@ -197,6 +204,7 @@
     "mana_cost": "{W}",
     "type_line": "Instant",
     "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+    "cmc": 1,
     "rarity": "uncommon",
     "color_identity": [
       "W"
@@ -217,6 +225,7 @@
     "mana_cost": "{2}{G}",
     "type_line": "Sorcery",
     "oracle_text": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
+    "cmc": 3,
     "rarity": "uncommon",
     "color_identity": [
       "G"
@@ -237,6 +246,7 @@
     "mana_cost": "{2}",
     "type_line": "Artifact",
     "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+    "cmc": 2,
     "rarity": "uncommon",
     "color_identity": [],
     "keywords": [],
@@ -262,6 +272,7 @@
     "mana_cost": "{U}{U}",
     "type_line": "Instant",
     "oracle_text": "Counter target spell.",
+    "cmc": 2,
     "rarity": "uncommon",
     "color_identity": [
       "U"
@@ -282,6 +293,7 @@
     "mana_cost": "{3}{W}",
     "type_line": "Enchantment",
     "oracle_text": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "cmc": 4,
     "rarity": "mythic",
     "color_identity": [
       "W"
@@ -311,6 +323,7 @@
     "mana_cost": "",
     "type_line": "Land — Forest Island",
     "oracle_text": "({T}: Add {G} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+    "cmc": 0,
     "rarity": "rare",
     "color_identity": [
       "G",
@@ -336,6 +349,7 @@
     "mana_cost": "{3}{W}{U}",
     "type_line": "Legendary Planeswalker — Teferi",
     "oracle_text": "+1: Draw a card. At the beginning of the next end step, untap up to two lands.\n−3: Put target nonland permanent into its owner's library third from the top.\n−8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
+    "cmc": 5,
     "rarity": "mythic",
     "color_identity": [
       "U",
@@ -357,6 +371,7 @@
     "mana_cost": "{1}{U}",
     "type_line": "Creature — Bird",
     "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+    "cmc": 2,
     "rarity": "common",
     "color_identity": [
       "U"

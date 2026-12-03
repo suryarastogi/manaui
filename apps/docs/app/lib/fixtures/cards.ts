@@ -41,6 +41,18 @@ export const playtestCard: Card = {
   color_identity: ['U'],
 };
 
+/** A basic land, written by hand: no image, so previews stay on the text. */
+export const forest: Card = {
+  name: 'Forest',
+  mana_cost: '',
+  cmc: 0,
+  type_line: 'Basic Land — Forest',
+  oracle_text: '({T}: Add {G}.)',
+  rarity: 'common',
+  color_identity: ['G'],
+  produced_mana: ['G'],
+};
+
 /** A small Commander-ish deck for the list demos. */
 export const demoDeck: { card: Card; quantity?: number }[] = [
   { card: atraxa },

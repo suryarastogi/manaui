@@ -13,6 +13,8 @@ import {
 } from '@/components/manaui/card-badges';
 import { CardHover, CardName } from '@/components/manaui/card-hover';
 import { CardList } from '@/components/manaui/card-list';
+import { CardTypes } from '@/components/manaui/card-types';
+import { ManaCurve } from '@/components/manaui/mana-curve';
 import { useCardPeek } from '@/components/manaui/card-peek';
 import { ColorIdentity, ManaCost, ManaSymbol } from '@/components/manaui/mana-cost';
 import {
@@ -22,6 +24,7 @@ import {
   commandTower,
   counterspell,
   demoDeck,
+  forest,
   kitchenFinks,
   playtestCard,
   rhysticStudy,
@@ -180,6 +183,25 @@ export function CardListDemo({ initial = 'phone' }: { initial?: 'phone' | 'deskt
   return (
     <WidthPreview initial={initial}>
       <CardList groups={demoGroups} />
+    </WidthPreview>
+  );
+}
+
+export function ManaCurveDemo({ initial = 'desktop' }: { initial?: 'phone' | 'desktop' }) {
+  return (
+    <WidthPreview initial={initial}>
+      <ManaCurve entries={demoDeck} />
+    </WidthPreview>
+  );
+}
+
+/** The demo deck is fifteen cards; the basics make it look more like a deck. */
+const typesDeck = [...demoDeck, { card: forest, quantity: 36 }];
+
+export function CardTypesDemo({ initial = 'desktop' }: { initial?: 'phone' | 'desktop' }) {
+  return (
+    <WidthPreview initial={initial}>
+      <CardTypes entries={typesDeck} />
     </WidthPreview>
   );
 }

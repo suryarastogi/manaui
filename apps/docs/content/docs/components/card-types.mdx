@@ -1,0 +1,73 @@
+---
+title: Card Types
+description: Card types as a square per card in a fixed grid of a hundred slots, coloured by type. Hover a square for its card, tap it on a phone.
+---
+
+<CardTypesDemo />
+
+Hover a square above, or switch the container to Phone and tap one.
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/card-types.json
+```
+
+This also installs [Card Mark](/docs/components/card-mark), the square itself, and with it
+[Card Hover](/docs/components/card-hover) and [Card Peek](/docs/components/card-peek), which the
+squares preview with.
+
+## Usage
+
+```tsx
+import { CardTypes } from '@/components/manaui/card-types';
+
+function Types({ entries }: { entries: { card: Card; quantity?: number }[] }) {
+  return <CardTypes entries={entries} />;
+}
+```
+
+Pass the same entries you give a [Card List](/docs/components/card-list) or a
+[Mana Curve](/docs/components/mana-curve). Unlike the curve, lands are drawn: the squares add up to
+the whole deck, and the slots left over show how far from a hundred it is.
+
+## Behaviour
+
+- A fixed grid, twenty by five, one slot per card of a Commander deck. The squares fill it type by type:
+  Creature, Planeswalker, Instant, Sorcery, Artifact, Enchantment, Battle, Land, Basic land, Other.
+  Within a type the cheapest cards come first and copies sit together. A deck that is short leaves
+  dashed empty slots, counted in the legend; one that is over spills onto another row. `slots` and
+  `columns` change the shape, and `slots={0}` draws no empty slots.
+- Each type has its own colour, the same on every page. Basic lands are a flat grey and come last,
+  since they are the deck's filler; lands that do something keep the land colour.
+- The grid takes the width it is given: small squares beside other panels, thumb-sized ones under
+  the `md` width of the `types` container, where the gaps grow too.
+- Each square is its card. A mouse hovers a square for the card preview, and the caption beside the
+  heading names the square under the pointer at once. On a touch screen the whole square, gaps
+  included, opens the card peek.
+- A card with no type line, text or image is still drawn, under Other, with no preview.
+
+## Sharing one peek dialog
+
+Pass `onSelect` to call your own handler when a square is touched, instead of the built-in peek. See
+[Mana Curve](/docs/components/mana-curve#sharing-one-peek-dialog) for the pattern.
+
+## API reference
+
+### CardTypes
+
+Renders a `<div>` that is the `types` container, and accepts its props.
+
+<TypeTable
+  type={{
+    entries: { type: '{ card: Card; quantity?: number | null }[]', description: 'The cards to draw.', required: true },
+    title: { type: 'ReactNode | null', description: 'Heading text. null hides the heading and the caption.', default: "'Card types'" },
+    slots: { type: 'number', description: 'How many cards the deck should have; the rest of the grid is drawn empty. 0 draws no empty slots.', default: '100' },
+    columns: { type: 'number', description: 'Squares per row.', default: '20' },
+    onSelect: { type: '(card: Card) => void', description: 'Called when a square is touched. Without it the square opens the built-in card peek.' },
+    className: { type: 'string', description: 'Classes for the wrapper.' },
+  }}
+/>
+
+The grouping is [`typeBreakdown`](/docs/core#charts) from `@manaui/core`, which you can call yourself
+to draw the breakdown any other way.
