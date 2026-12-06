@@ -105,6 +105,61 @@ every card as its own mark. They are what [Mana Curve](/docs/components/mana-cur
 | `curveRarity(rarity)` | A card's rarity as one of `CURVE_RARITIES`. |
 | `typeBreakdown(entries)` | Groups in `KIND_ORDER` (lands last, then `Other`), each with its rows by mana value then name. Empty kinds are omitted. |
 
+## Colour pips
+
+```ts
+import { colorPips, costPips } from '@manaui/core';
+
+costPips('{1}{G}{W/U}');                                      // { W: 1, U: 1, B: 0, R: 0, G: 1 }
+colorPips([{ card: counterspell, quantity: 2 }, { card: solRing }]); // { W: 0, U: 4, B: 0, R: 0, G: 0 }
+```
+
+How many coloured mana symbols a list's costs ask for, per colour: what
+[Colour Pips](/docs/components/color-pips) draws.
+
+| Export | Returns |
+| --- | --- |
+| `costPips(cost)` | A count per colour (`PipCounts`, keyed `W` `U` `B` `R` `G`) for one mana cost. A symbol counts once for each colour it names, so hybrid `{W/U}` is one White and one Blue and Phyrexian `{G/P}` one Green; generic, colourless, snow and `{X}` add nothing; a half symbol is a half. Every face of a `//` cost counts. |
+| `colorPips(entries)` | The same, summed over a `CardEntry` list, each card once per copy. Reads `cardManaCost`, so a cost carried only by the faces counts. |
+
+## Deck history
+
+```ts
+import { type DeckChange, changeSessions, recentSessionCount, sessionTitle } from '@manaui/core';
+
+const changes: DeckChange[] = [
+  { seq: 0, at: '2026-07-01T12:00:00Z', deltas: [{ name: 'Island', quantity: 30 }] },
+  { seq: 1, at: '2026-07-05T18:00:00Z', deltas: [{ name: 'Island', quantity: -1 }, { name: 'Ponder', quantity: 1 }] },
+  { seq: 2, at: '2026-07-05T18:20:00Z', deltas: [{ name: 'Island', quantity: -1 }, { name: 'Opt', quantity: 1 }] },
+];
+
+const sessions = changeSessions(changes);
+// [{ key: '0', isGenesis: true, cardCountAfter: 30, … },
+//  { key: '1', firstSeq: 1, lastSeq: 2, cardCountAfter: 30,
+//    added: [{ name: 'Opt', quantity: 1 }, { name: 'Ponder', quantity: 1 }],
+//    removed: [{ name: 'Island', quantity: 2 }], … }]
+
+sessionTitle(sessions[1]); // 'Swapped 2 cards'
+```
+
+A deck's recorded changes folded into sittings: a run of changes each within an hour of the one
+before is one session carrying the run's net effect. It is what
+[Deck Timeline](/docs/components/deck-timeline) draws.
+
+| Export | Returns |
+| --- | --- |
+| `DeckChange` | Type: one recorded change. `seq` (0 is the deck's creation), `at`, signed `deltas`, and optional `source`, `kind`, `reasoning`, `commanderFrom`, `commanderTo`. |
+| `changeSessions(events, gapMs?)` | `ChangeSession[]`, oldest first, whatever order the changes arrive in. Each has its `events`, `firstSeq`/`lastSeq`, `startedAt`/`endedAt` in epoch milliseconds (`null` when unreadable), net `added` and `removed` (alphabetical, positive quantities), the net commander move, distinct `sources` and `reasonings`, and `cardCountAfter`. The seq-0 change is always its own session. A change whose time cannot be read never merges. `gapMs` defaults to `SESSION_GAP_MS`, an hour. |
+| `sessionTitle(session)` | `'Deck created'`, `'Forked'`, `'Swapped 2 cards'`, `'3 in, 2 out'`, `'Added 1 card'`, `'Cut 2 cards'`, `'New commander'` or `'No net change'`. Counts are copies. |
+| `sessionSpanMs(session)` | Milliseconds from its first change to its last. |
+| `sessionGapMs(older, newer)` | Milliseconds between the end of one session and the start of the next. |
+| `recentSessionCount(newestFirst, rowBudget?)` | How many of the newest sessions fit about a screen (`SESSION_ROW_BUDGET`, 12 rows): always at least one, and never all but one. |
+| `sessionRows(session)` | The rows a session takes before anything is unfolded: two, plus one per card, a folded side counting as `SESSION_LEAF_CAP` plus one. |
+| `sessionFolds(count)` | Whether a side of `count` cards folds behind "N more" (more than `SESSION_LEAF_CAP` + 2). |
+| `changeTime(at)` | Epoch milliseconds for an ISO or Postgres timestamp string, a number or a `Date`; `null` when it cannot be read. |
+| `durationLabel(ms)` | `'40 min'`, `'3 hours'`, `'5 days'`, `'2 weeks'`, `'4 months'`, `'1 year'`. |
+| `agoLabel(ms, now?)` | `'now'`, `'5m ago'`, `'2h ago'`, `'3d ago'`, `'2w ago'`, `'4mo ago'`, `'1y ago'`, or `'in 2h'` for a time still to come. |
+
 ## Badges
 
 | Export | Returns |

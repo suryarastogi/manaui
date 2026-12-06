@@ -1,0 +1,78 @@
+---
+title: Deck Tile
+description: A deck as a tile for a grid. The commander's art, the deck's name and colour identity are one target over the whole tile, and its small actions stay their own.
+---
+
+<DeckTileDemo />
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/deck-tile.json
+```
+
+This also installs [Mana Cost](/docs/components/mana-cost), for the colour identity pips.
+
+## Usage
+
+```tsx
+import { DeckTile } from '@/components/manaui/deck-tile';
+
+function Decks({ decks }: { decks: { id: string; name: string; commander: Card }[] }) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
+      {decks.map((deck) => (
+        <DeckTile key={deck.id} name={deck.name} commander={deck.commander} href={`/decks/${deck.id}`} />
+      ))}
+    </div>
+  );
+}
+```
+
+## Behaviour
+
+- **The whole tile opens the deck.** People press the art or the name expecting to land on the deck,
+  so the art strip and the title are one link, stretched over the tile. Keyboard focus rings the
+  whole tile.
+- **Actions stay their own targets.** Whatever you pass as `actions` sits above the tile's target in
+  the bottom-right corner, so "Chat" or "Draw a hand" never opens the deck by accident.
+- **The commander fronts it.** Its art crop is the strip across the top and its colour identity the
+  pips. `colors` overrides the pips, for a deck whose identity is not its front card's.
+- **Names.** The deck's name leads with the commander's under it. A deck with no name takes the
+  commander's, said once; with neither it is "Untitled deck".
+- **It holds its shape.** Before the commander has loaded, pass `commanderName`: the tile shows the
+  name, keeps the pip row's height, and the art fades in when the card arrives. A card with no art,
+  or art that fails to load, just has no strip.
+
+## With a router
+
+`href` renders a plain `<a>`. For client-side navigation pass your router's link as `link`; it is
+given the tile's content and classes.
+
+```tsx
+import { Link } from 'react-router';
+
+<DeckTile name={deck.name} commander={deck.commander} link={<Link to={`/decks/${deck.id}`} />} />
+```
+
+For a tile that opens something in place, `onOpen` makes it a button instead.
+
+## API reference
+
+### DeckTile
+
+Renders a `<div>` and accepts its props.
+
+<TypeTable
+  type={{
+    name: { type: 'string | null', description: "The deck's name. Falls back to the commander's, then 'Untitled deck'." },
+    commander: { type: 'Card | null', description: 'The card that fronts the deck: its art is the strip and its colour identity the pips.' },
+    commanderName: { type: 'string | null', description: "The commander's name, to show before (or without) the card." },
+    colors: { type: 'string[] | null', description: "Colour identity letters, in place of the commander's." },
+    href: { type: 'string', description: 'Where the tile goes. Renders an <a>.' },
+    link: { type: 'ReactElement', description: "Your router's link element in place of the <a>." },
+    onOpen: { type: '() => void', description: 'Called when the tile is pressed. Renders a <button>. Ignored with href or link.' },
+    actions: { type: 'ReactNode', description: 'Small controls for the bottom-right corner, above the tile target.' },
+    className: { type: 'string', description: 'Classes for the tile.' },
+  }}
+/>

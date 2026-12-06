@@ -1,0 +1,139 @@
+---
+title: Deck Timeline
+description: A deck's history as a tree. A node per sitting, the net cards in and out branching off it, and a trunk that stretches with the time between changes.
+---
+
+<DeckTimelineDemo />
+
+Hover a card for its preview, open "3 edits" on the merged sitting once the full history is loaded,
+or switch the container to Phone: the trunk moves to the left edge and every card becomes a
+thumb-height tile.
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/deck-timeline.json
+```
+
+This also installs [Card Hover](/docs/components/card-hover), which the cards preview with.
+
+## Usage
+
+```tsx
+import type { Card, DeckChange } from '@manaui/core';
+import { DeckTimeline } from '@/components/manaui/deck-timeline';
+
+const changes: DeckChange[] = [
+  { seq: 0, at: '2026-07-01T12:00:00Z', commanderTo: 'Kess, Dissident Mage', deltas: [{ name: 'Island', quantity: 30 }] },
+  { seq: 1, at: '2026-07-05T18:00:00Z', deltas: [{ name: 'Island', quantity: -1 }, { name: 'Ponder', quantity: 1 }] },
+  { seq: 2, at: '2026-07-05T18:20:00Z', deltas: [{ name: 'Island', quantity: -1 }, { name: 'Opt', quantity: 1 }] },
+];
+
+function History({ deckCards }: { deckCards: Record<string, Card> }) {
+  return (
+    <DeckTimeline
+      events={changes}
+      cards={deckCards}
+      resolveCard={(name) =>
+        fetch(`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}`).then((res) =>
+          res.ok ? res.json() : null,
+        )
+      }
+    />
+  );
+}
+```
+
+A change is its position in the history (`seq`, 0 for the deck's creation), when it happened, and
+the cards it moved: a positive `quantity` adds copies, a negative one cuts them. `source`, `kind`,
+`reasoning` and the commander before and after are optional. The changes can arrive in any order.
+
+## Behaviour
+
+- **A node per sitting.** Changes that landed within an hour of each other are one node showing
+  their net effect: a card added and cut again in the same sitting never shows, and a card cut twice
+  shows once with its total. The single edits stay one press away, behind "N edits over 40 min".
+  `gapMs` changes the hour.
+- **Newest at the top, the creation at the root.** The root says "Deck created" (or "Forked", for a
+  `kind` of `fork`) and names the commander. Its starting list is not drawn.
+- **Opens on about a screen.** The newest sittings that fit a dozen rows show at once, with "Load
+  full history" under them for the rest of the trunk. A history that already fits has no button.
+- **The trunk keeps time.** The space between two nodes grows with the time between them. A pause of
+  a day or more is dashed and labelled: "3 days", "2 weeks".
+- **Titles say what happened.** "Swapped 2 cards", "3 in, 2 out", "Added 1 card", "New commander".
+  Under each: the date, how long ago, the deck's size afterwards, and, when wide, the versions it
+  covers. A reason shared by the whole sitting is quoted on the node.
+- **Long branches fold.** More than ten cards on one side show eight and "N more".
+- **Cards cost nothing until looked at.** A name found in `cards` previews at once and, on a phone,
+  shows its art. Any other name calls `resolveCard` the first time someone points at it, once for
+  the whole tree; the preview opens on "Peeking at the card…" and fills in. A name that resolves to
+  nothing, or a tree with no `resolveCard`, is drawn as plain text.
+- **Two densities**, switched on the width of the `timeline` container the component owns. Wide,
+  the trunk runs down the middle with cuts on the left and adds on the right, so a swap reads across
+  it. Under the `lg` width the trunk runs down the left edge, a card is a thumb-height tile and the
+  whole tile opens its preview.
+- Dates use the reader's locale and clock. If you render on a server, the date text may differ from
+  the server's until hydration; the component marks those nodes so React does not warn.
+
+## Source chips
+
+`source` is drawn as a chip beside the title, one per distinct source in the sitting. By default it
+is the source's text on a neutral chip, with underscores as spaces. Pass `sources` to label or
+colour them:
+
+```tsx
+<DeckTimeline
+  events={changes}
+  sources={{
+    suggestion: { label: 'suggested', className: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' },
+    import: { className: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+  }}
+/>
+```
+
+## Loading and empty
+
+`DeckTimelineSkeleton` is the tree's shape for while the history loads, so nothing jumps when it
+lands. With no changes at all the timeline says so; `empty` replaces the sentence.
+
+```tsx
+import { DeckTimeline, DeckTimelineSkeleton } from '@/components/manaui/deck-timeline';
+
+{history.isPending ? <DeckTimelineSkeleton /> : <DeckTimeline events={history.data} />}
+```
+
+## API reference
+
+### DeckTimeline
+
+Renders a `<div>` that is the `timeline` container, and accepts its props.
+
+<TypeTable
+  type={{
+    events: { type: 'DeckChange[]', description: "The deck's recorded changes, in any order.", required: true },
+    cards: { type: 'Record<string, Card>', description: 'Cards already in hand, by name. Their previews and art cost no request.' },
+    resolveCard: { type: '(name: string) => Promise<Card | null | undefined>', description: 'Fetches a card that is not in cards. Called at most once per name, on first hover, focus or touch.' },
+    sources: { type: 'Record<string, { label?: string; className?: string }>', description: 'Labels and colours for the source chips.' },
+    gapMs: { type: 'number', description: 'Changes closer together than this are one node.', default: '3600000' },
+    empty: { type: 'ReactNode', description: 'What to say when there is no history.' },
+    className: { type: 'string', description: 'Classes for the wrapper.' },
+  }}
+/>
+
+### DeckChange
+
+<TypeTable
+  type={{
+    seq: { type: 'number', description: "Position in the deck's history. 0 is its creation.", required: true },
+    at: { type: 'string | number | Date', description: 'When it happened. ISO or Postgres timestamp strings, epoch milliseconds or a Date.', required: true },
+    deltas: { type: '{ name: string; quantity: number }[]', description: 'The cards it moved; quantity is signed.', required: true },
+    source: { type: 'string | null', description: 'Who or what made the change. Drawn as a chip.' },
+    kind: { type: 'string | null', description: "What sort of change it was. Labels the single edits of a merged sitting; 'fork' at seq 0 titles the root Forked." },
+    reasoning: { type: 'string | null', description: 'Why, in the words of whoever made it.' },
+    commanderFrom: { type: 'string | null', description: 'The commander before the change.' },
+    commanderTo: { type: 'string | null', description: 'The commander after it.' },
+  }}
+/>
+
+The grouping is [`changeSessions`](/docs/core#deck-history) from `@manaui/core`, which you can call
+yourself to draw a history any other way.

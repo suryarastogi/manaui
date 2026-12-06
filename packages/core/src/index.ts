@@ -23,3 +23,21 @@ export { CURVE_BUCKETS, CURVE_CAP, CURVE_RARITIES, curveLabel, curveRarity, mana
 export { isPlausibleCardName } from './name';
 export type { TypeGroup, TypeRow } from './breakdown';
 export { typeBreakdown } from './breakdown';
+export type { ManaColor, PipCounts } from './pips';
+export { colorPips, costPips } from './pips';
+export type { CardChange, ChangeSession, DeckChange, DeckChangeDelta } from './timeline';
+export {
+  SESSION_GAP_MS,
+  SESSION_LEAF_CAP,
+  SESSION_ROW_BUDGET,
+  agoLabel,
+  changeSessions,
+  changeTime,
+  durationLabel,
+  recentSessionCount,
+  sessionFolds,
+  sessionGapMs,
+  sessionRows,
+  sessionSpanMs,
+  sessionTitle,
+} from './timeline';

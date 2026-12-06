@@ -1,0 +1,77 @@
+---
+title: Colour Pips
+description: Colour-pip demand as one bar. Each colour's share of the coloured mana symbols in a list's costs, with the counts under it.
+---
+
+<ColorPipsDemo />
+
+What colours a deck actually asks for: the number to weigh its mana base against. Switch the
+container to Desktop and the bar stays thick, because it still has a row to itself; see
+[beside another chart](#beside-another-chart) for the thin one.
+
+## Installation
+
+```npm
+npx shadcn@latest add https://suryarastogi.github.io/manaui/r/color-pips.json
+```
+
+This also installs [Mana Cost](/docs/components/mana-cost), for the symbols and the mana-font
+stylesheet.
+
+## Usage
+
+```tsx
+import { ColorPips } from '@/components/manaui/color-pips';
+
+function Pips({ entries }: { entries: { card: Card; quantity?: number }[] }) {
+  return <ColorPips entries={entries} />;
+}
+```
+
+Pass the same entries you give a [Mana Curve](/docs/components/mana-curve) or
+[Card Types](/docs/components/card-types).
+
+## Behaviour
+
+- One segment per colour, in WUBRG order, as wide as that colour's share of the coloured symbols.
+  A colour with no symbols has no segment and no count.
+- A symbol counts once for each colour it names: hybrid `{W/U}` is one White and one Blue, Phyrexian
+  `{G/P}` is one Green. Generic, colourless, snow and `{X}` add nothing, so lands never count. Every
+  copy of a card counts, and so does every face of a split or double-faced cost.
+- The fills are fixed colours rather than theme tokens. White has to stay pale and black grey in both
+  themes; the bar's border keeps white visible on a light background.
+- The component is the `pips` container and switches on its own width. With 18rem or more of its own
+  the bar thickens and the counts grow, to be read at arm's length; under that it is a thin bar with
+  small counts.
+- A list with no coloured symbols renders nothing.
+
+## Beside another chart
+
+<ColorPipsBesideDemo />
+
+Give it a width and it sits beside its neighbour. A container cannot size itself from its content,
+so in a flex row it needs one: `w-48` here.
+
+```tsx
+<div className="flex flex-wrap gap-x-8 gap-y-4">
+  <ColorPips entries={entries} className="w-48" />
+  <CardTypes entries={entries} className="min-w-40 flex-1" />
+</div>
+```
+
+## API reference
+
+### ColorPips
+
+Renders a `<div>` that is the `pips` container, and accepts its props.
+
+<TypeTable
+  type={{
+    entries: { type: '{ card: Card; quantity?: number | null }[]', description: 'The cards to count.', required: true },
+    title: { type: 'ReactNode | null', description: 'Heading text. null hides the heading.', default: "'Colour pips'" },
+    className: { type: 'string', description: 'Classes for the wrapper; give it a width inside a flex row.' },
+  }}
+/>
+
+The counting is [`colorPips`](/docs/core#colour-pips) from `@manaui/core`, which you can call
+yourself to draw the balance any other way.

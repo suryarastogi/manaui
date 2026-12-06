@@ -33,6 +33,15 @@ Tap a row above, or switch the container to Desktop and hover a card name.
   <Card title="Card Types" href="/docs/components/card-types">
     A square per card in a grid of a hundred slots, coloured by type. Every square previews its card.
   </Card>
+  <Card title="Colour Pips" href="/docs/components/color-pips">
+    Each colour's share of a deck's coloured mana symbols, as one bar.
+  </Card>
+  <Card title="Deck Timeline" href="/docs/components/deck-timeline">
+    A deck's history as a tree: a node per sitting, cards in and out branching off it.
+  </Card>
+  <Card title="Deck Tile" href="/docs/components/deck-tile">
+    A deck in a grid: commander art, name and identity as one target, actions on their own.
+  </Card>
   <Card title="Mana Cost" href="/docs/components/mana-cost">
     Mana cost and color identity symbols.
   </Card>
@@ -41,7 +50,7 @@ Tap a row above, or switch the container to Desktop and hover a card name.
   </Card>
 </Cards>
 
-The logic behind them (mana cost parsing, curve and type bucketing, art-crop URLs, preview timing) lives in
+The logic behind them (mana cost parsing, curve and type bucketing, pip counting, deck history sessions, art-crop URLs, preview timing) lives in
 [`@manaui/core`](/docs/core), a dependency-free TypeScript package you can use on its own.
 
 ## Design principles

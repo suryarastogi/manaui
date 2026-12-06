@@ -190,6 +190,61 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "color-pips",
+      "type": "registry:component",
+      "title": "Colour Pips",
+      "description": "Colour-pip demand as one bar: each colour's share of the coloured mana symbols in a list's costs, with the counts under it.",
+      "dependencies": [
+        "@manaui/core"
+      ],
+      "registryDependencies": [
+        "https://suryarastogi.github.io/manaui/r/mana-cost.json"
+      ],
+      "files": [
+        {
+          "path": "app/components/manaui/color-pips.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "deck-timeline",
+      "type": "registry:component",
+      "title": "Deck Timeline",
+      "description": "A deck's history as a tree: a node per sitting with the net cards in and out branching off it, card previews resolved on first hover, and a trunk that stretches with the time between changes.",
+      "dependencies": [
+        "@manaui/core",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://suryarastogi.github.io/manaui/r/card-hover.json"
+      ],
+      "files": [
+        {
+          "path": "app/components/manaui/deck-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "deck-tile",
+      "type": "registry:component",
+      "title": "Deck Tile",
+      "description": "A deck as a tile for a grid: the commander's art, the deck's name and colour identity as one target over the whole tile, with a row of small actions that stay their own.",
+      "dependencies": [
+        "@manaui/core"
+      ],
+      "registryDependencies": [
+        "https://suryarastogi.github.io/manaui/r/mana-cost.json"
+      ],
+      "files": [
+        {
+          "path": "app/components/manaui/deck-tile.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
