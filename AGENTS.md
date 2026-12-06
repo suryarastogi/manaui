@@ -13,6 +13,10 @@ package. Read `README.md` first for layout and commands.
   registry item's `css` field inside Tailwind's `@theme`, where unused keyframes are dropped. The
   peek ring is animated with the Web Animations API for this reason. The only global rules shipped
   are the mana-font `@import` and the lightbox scrim.
+- **No numeric `ms-*` margins.** mana-font styles `.ms-2::before` with the `{2}` glyph, and its
+  unlayered CSS beats Tailwind's utilities, so `ms-2` on any element draws a stray glyph before it.
+  Write `ms-[0.5rem]`, or use padding. `portability.test.ts` fails on it, and on an import a
+  consumer might not have.
 - **The scrim selector uses `~`, not `+`.** Base UI renders a focus guard between the dialog overlay
   and the popup. `[data-slot='dialog-overlay']:has(~ [data-manaui-lightbox])` works for both Base UI
   and Radix. It lives in `registry.json` (two items) and `apps/docs/app/app.css`; keep them equal.

@@ -7,6 +7,9 @@
     "card-list",
     "mana-curve",
     "card-types",
+    "color-pips",
+    "deck-timeline",
+    "deck-tile",
     "card-mark",
     "mana-cost",
     "card-badges"
